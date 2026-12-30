@@ -5,7 +5,7 @@ const { idioma, lista } = Astro.props as { idioma: Idioma; lista: string[] };
 ---
 
 <div class="tecnologias">
-  <h3>{textos[idioma].hechoCon}</h3>
+  <p class="rotulo">{textos[idioma].hechoCon}</p>
   <ul>{lista.map((nombre) => <li>{nombre}</li>)}</ul>
 </div>
 
@@ -14,7 +14,7 @@ const { idioma, lista } = Astro.props as { idioma: Idioma; lista: string[] };
     container-type: inline-size;
   }
 
-  h3 {
+  .rotulo {
     margin-bottom: 8px;
     font-size: 1rem;
     font-weight: 700;
@@ -32,7 +32,7 @@ const { idioma, lista } = Astro.props as { idioma: Idioma; lista: string[] };
   }
 
   @media (max-width: 799px) {
-    h3 {
+    .rotulo {
       margin-bottom: 4px;
     }
 
