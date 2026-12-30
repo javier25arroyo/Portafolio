@@ -73,6 +73,10 @@ const { titulo, resumen, decision, tecnologias, tipo } = caso.data;
       padding-block: 14px;
     }
 
+    h2 {
+      font-size: clamp(1.5rem, 9.6cqi, 3.4rem);
+    }
+
     .resumen {
       margin-top: 0.35em;
       font-size: 1.0625rem;
@@ -80,6 +84,21 @@ const { titulo, resumen, decision, tecnologias, tipo } = caso.data;
 
     .tipo,
     .decision {
+      display: none;
+    }
+
+    .abajo {
+      gap: 10px;
+    }
+  }
+
+  /* Portátiles bajos y teléfonos con las barras del navegador a la vista. */
+  @media (max-height: 720px) {
+    .ficha {
+      gap: 10px;
+    }
+
+    .tipo {
       display: none;
     }
 

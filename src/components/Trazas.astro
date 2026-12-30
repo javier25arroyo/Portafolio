@@ -113,4 +113,16 @@ const trazas = llegadas.map((llegada, i) => {
       font-size: 0.875rem;
     }
   }
+
+  /* Portátiles bajos y teléfonos con las barras del navegador a la vista. */
+  @media (max-width: 799px) and (max-height: 720px) {
+    .registro {
+      min-height: 108px;
+      padding: 5px 0;
+    }
+
+    .estaciones span {
+      font-size: 0.75rem;
+    }
+  }
 </style>

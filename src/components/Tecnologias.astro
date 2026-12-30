@@ -46,4 +46,12 @@ const { idioma, lista } = Astro.props as { idioma: Idioma; lista: string[] };
       font-size: 0.9375rem;
     }
   }
+
+  /* Portátiles bajos y teléfonos con las barras del navegador a la vista. */
+  @media (max-height: 720px) {
+    li {
+      padding: 3px 0;
+      font-size: 0.9375rem;
+    }
+  }
 </style>

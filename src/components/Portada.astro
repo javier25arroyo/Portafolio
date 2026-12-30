@@ -254,4 +254,24 @@ const t = textos[idioma];
       display: none;
     }
   }
+
+  /* Portátiles bajos y teléfonos con las barras del navegador a la vista. */
+  @media (max-width: 799px) and (max-height: 720px) {
+    .fijo {
+      gap: 12px;
+      padding-block: 12px;
+    }
+
+    .presentacion {
+      font-size: 1.25rem;
+    }
+
+    .datos {
+      gap: 8px;
+    }
+
+    li a {
+      padding-block: 6px;
+    }
+  }
 </style>

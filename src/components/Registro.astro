@@ -150,4 +150,17 @@ const t = textos[idioma];
       font-size: 0.9375rem;
     }
   }
+
+  /* Portátiles bajos y teléfonos con las barras del navegador a la vista. */
+  @media (max-width: 799px) and (max-height: 720px) {
+    .accion {
+      grid-template-rows: auto minmax(108px, 1fr) auto;
+      gap: 6px;
+      padding-top: 12px;
+    }
+
+    .frase {
+      font-size: min(6.2vw, 3.8svh);
+    }
+  }
 </style>
