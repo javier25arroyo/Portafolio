@@ -1,0 +1,257 @@
+---
+import { slugDe, type Caso } from '../casos';
+import { contacto, textos, type Idioma } from '../i18n';
+
+const { idioma, casos } = Astro.props as { idioma: Idioma; casos: Caso[] };
+const t = textos[idioma];
+---
+
+<section data-escena="portada">
+  <div class="fijo" data-fijo>
+    <div class="quien">
+      <h1 class="titular" aria-label="Javier Pérez">
+        <span aria-hidden="true">Javier</span>
+        <span aria-hidden="true">P<span class="e">e<i class="tilde" data-tilde></i></span>rez</span>
+      </h1>
+      <p class="presentacion" data-pieza>{t.presentacion}</p>
+    </div>
+    <div class="datos" data-pieza>
+      <div class="proyectos">
+        <h2>{t.proyectos}</h2>
+        <ul>
+          {
+            casos.map((caso, i) => (
+              <li style={`--n:${i}`}>
+                <a href={`#${slugDe(caso)}`}>
+                  <span>{caso.data.titulo}</span>
+                </a>
+                <span>{caso.data.anio}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="con">
+        <h2>{t.construyoCon}</h2>
+        <p>Java, Spring Boot, Angular, TypeScript, SQL Server, Docker</p>
+      </div>
+      <div>
+        <h2>{t.contacto}</h2>
+        <p class="vias">
+          <a href={contacto.correo}>{t.correo}</a>
+          <a href={contacto.whatsapp}>WhatsApp</a>
+          <a href={contacto.linkedin}>LinkedIn</a>
+          <a href={t.archivoCv}>{t.cv}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    position: relative;
+  }
+
+  .fijo {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: calc(var(--margen) * 2);
+    min-height: var(--alto);
+    padding: var(--margen);
+  }
+
+  .quien,
+  .datos {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--margen);
+  }
+
+  h1 {
+    font-size: min(16vw, 29svh);
+    line-height: 1;
+  }
+
+  h1 > span {
+    display: block;
+  }
+
+  .e {
+    position: relative;
+    z-index: 3;
+    display: inline-block;
+  }
+
+  .tilde {
+    position: absolute;
+    top: 0.1em;
+    left: 0.3em;
+    width: 0.3em;
+    height: 0.13em;
+    background: var(--acento);
+    transform: skewX(-32deg);
+  }
+
+  .presentacion {
+    max-width: 24ch;
+    font-size: clamp(1.4rem, min(3.5vw, 6.4svh), 3.6rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  h2 {
+    margin-bottom: 6px;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .datos > div {
+    padding-top: 10px;
+    border-top: 1px solid;
+  }
+
+  .proyectos,
+  ul {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  li {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid;
+    font-weight: 600;
+  }
+
+  li a {
+    flex: 1;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    padding: clamp(8px, 1.7svh, 15px) 0;
+    font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  li a::before {
+    content: '';
+    width: 0.62em;
+    height: 0.27em;
+    margin-right: -0.62em;
+    background: var(--tinta);
+    opacity: 0;
+    transform: skewX(-32deg) translateX(-6px);
+    transition:
+      transform 0.2s var(--salida),
+      opacity 0.15s ease;
+  }
+
+  li a span {
+    transition: transform 0.2s var(--salida);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    li a:hover::before {
+      opacity: 1;
+      transform: skewX(-32deg);
+    }
+
+    li a:hover span {
+      transform: translateX(1.05em);
+    }
+  }
+
+  .vias {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 16px;
+  }
+
+  .vias a {
+    padding: 4px 0;
+  }
+
+  :global([data-movimiento]) section {
+    height: calc(var(--alto) * 2.4);
+  }
+
+  :global([data-movimiento]) .fijo {
+    position: sticky;
+    top: var(--cabecera);
+    height: var(--alto);
+    overflow: clip;
+  }
+
+  /* Entradas al cargar. Los elementos con data-pieza se mueven con el desplazamiento:
+     aquí solo se animan sus hijos. */
+  @media (prefers-reduced-motion: no-preference) {
+    .tilde {
+      animation: caer 0.6s 0.15s var(--salida) backwards;
+    }
+
+    .datos > div,
+    li {
+      animation: subir 0.45s calc(0.15s + var(--n, 0) * 50ms) var(--salida) backwards;
+    }
+
+    .datos > div:nth-child(2) {
+      --n: 5;
+    }
+
+    .datos > div:nth-child(3) {
+      --n: 6;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    li a::before,
+    li a span {
+      transition: none;
+    }
+  }
+
+  @keyframes caer {
+    from {
+      translate: 0 -1.6em;
+    }
+  }
+
+  @keyframes subir {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @media (max-width: 799px) {
+    .fijo {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .quien {
+      justify-content: flex-start;
+      gap: 14px;
+    }
+
+    .datos {
+      flex: 1;
+    }
+
+    h1 {
+      font-size: min(23vw, 15svh);
+    }
+
+    .con {
+      display: none;
+    }
+  }
+</style>

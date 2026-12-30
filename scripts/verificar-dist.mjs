@@ -32,4 +32,32 @@ for (const [ruta, html] of paginas) {
   }
 }
 
+// Portadas: los cuatro casos en orden y los sitios enlazados, sin ejecutar JavaScript.
+const slugs = ['sismo-platform', 'elecciones-2026', 'luis-diego-guillen', 'dra-emma'];
+const titulos = ['Sismo Platform', 'Elecciones 2026', 'Luis Diego Guillén', 'Dra. Emma'];
+const sitios = ['https://elecciones2026.lat/', 'https://www.luisdiegoguillen.com/', 'https://draemmacr.com/'];
+
+for (const ruta of ['/', '/en/']) {
+  const html = paginas.get(ruta);
+  assert.ok(html, `Falta ${ruta}`);
+  assert.match(html, /<h1[^>]*aria-label="Javier Pérez"/, `${ruta}: nombre accesible`);
+  for (const id of ['proyectos', 'contacto', ...slugs]) assert.match(html, new RegExp(`\\sid="${id}"`), `${ruta}: falta #${id}`);
+  const encontrados = [...html.matchAll(/<h2 class="titular"[^>]*>([^<]+)<\/h2>/g)].map(([, t]) => t.trim());
+  assert.deepEqual(encontrados.slice(0, 4), titulos, `${ruta}: títulos en orden`);
+  for (const sitio of sitios) assert.ok(html.includes(`href="${sitio}"`), `${ruta}: falta ${sitio}`);
+}
+
+// Casos: cada página enlaza a la misma en el otro idioma y al caso siguiente.
+slugs.forEach((slug, i) => {
+  const siguiente = slugs[(i + 1) % slugs.length];
+  const [es, en] = [`/proyectos/`, `/en/projects/`];
+  for (const [propia, otra] of [[es, en], [en, es]]) {
+    const html = paginas.get(`${propia}${slug}/`);
+    assert.ok(html, `Falta ${propia}${slug}/`);
+    assert.ok(html.includes(`href="${otra}${slug}/"`), `${propia}${slug}/: cambio de idioma`);
+    assert.ok(html.includes(`href="${propia}${siguiente}/"`), `${propia}${slug}/: caso siguiente`);
+    if (slug === 'sismo-platform') assert.ok(!html.includes('target="_blank"'), 'Sismo Platform no enlaza a un sitio');
+  }
+});
+
 console.log(`${paginas.size} páginas correctas en ${relative('.', dist)}/`);

@@ -1,0 +1,116 @@
+---
+// Registro ilustrativo: la señal llega a cada estación más tarde y más débil. No son datos reales.
+import { textos, type Idioma } from '../i18n';
+import { llegadas } from '../scripts/movimiento';
+
+const { idioma } = Astro.props as { idioma: Idioma };
+
+// Semilla fija: la ilustración es la misma en cada compilación.
+let semilla = 7;
+const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+
+const trazas = llegadas.map((llegada, i) => {
+  const s = llegada * 1000;
+  const p = s * 0.62;
+  const fuerza = 46 * Math.exp(-i * 0.17);
+  let d = 'M0 50';
+  for (let x = 4; x <= 1000; x += 4) {
+    const amplitud =
+      x < p ? 0.9 : x < s ? fuerza * 0.16 : fuerza * Math.exp(-(x - s) / (95 + i * 12)) + 1.1;
+    d += `L${x} ${(50 + (azar() * 2 - 1) * amplitud).toFixed(1)}`;
+  }
+  return d;
+});
+---
+
+<div class="registro" role="img" aria-label={textos[idioma].registroAlt} style={`--filas:${llegadas.length}`}>
+  <div class="estaciones">
+    {llegadas.map((_, i) => <span data-estacion><i />E{i + 1}</span>)}
+  </div>
+  <div class="trazas">
+    {
+      trazas.map((d) => (
+        <svg viewBox="0 0 1000 100" preserveAspectRatio="none">
+          <path d={d} vector-effect="non-scaling-stroke" />
+        </svg>
+      ))
+    }
+    <div class="tapa" data-tapa></div>
+  </div>
+</div>
+
+<style>
+  .registro {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    min-height: 136px;
+    padding: 8px 0;
+    border-block: 1px solid;
+  }
+
+  .estaciones,
+  .trazas {
+    display: grid;
+    grid-template-rows: repeat(var(--filas), minmax(0, 1fr));
+    min-height: 0;
+  }
+
+  .estaciones span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  i {
+    width: 15px;
+    height: 7px;
+    background: currentColor;
+    transform: skewX(-32deg);
+    transition:
+      opacity 0.15s ease,
+      transform 0.2s var(--salida);
+  }
+
+  [data-espera] i {
+    opacity: 0.22;
+    transform: skewX(-32deg) scale(0.7);
+  }
+
+  .trazas {
+    position: relative;
+    overflow: clip;
+  }
+
+  svg {
+    /* Sin altura propia: ocupa la fila, no la agranda. */
+    width: 100%;
+    height: 0;
+    min-height: 100%;
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+
+  .tapa {
+    position: absolute;
+    inset: 0 -2px 0 0;
+    border-left: 2px solid;
+    background: var(--acento);
+    transform: translateX(101%);
+  }
+
+  @media (max-width: 799px) {
+    .estaciones span {
+      font-size: 0.875rem;
+    }
+  }
+</style>

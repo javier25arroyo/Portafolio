@@ -1,0 +1,13 @@
+---
+import { casosDe, slugDe } from '../../casos';
+import Caso from '../../views/Caso.astro';
+
+export async function getStaticPaths() {
+  const casos = await casosDe('es');
+  return casos.map((caso) => ({ params: { slug: slugDe(caso) }, props: { caso } }));
+}
+
+const { caso } = Astro.props;
+---
+
+<Caso idioma="es" caso={caso} />

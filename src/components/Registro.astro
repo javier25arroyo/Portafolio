@@ -1,0 +1,153 @@
+---
+// Escena de Sismo Platform: la herramienta en acción.
+import { slugDe, type Caso } from '../casos';
+import { textos, type Idioma } from '../i18n';
+import { llegadas } from '../scripts/movimiento';
+import Ficha from './Ficha.astro';
+import Trazas from './Trazas.astro';
+
+const { idioma, caso } = Astro.props as { idioma: Idioma; caso: Caso };
+const t = textos[idioma];
+---
+
+<section data-escena="registro">
+  <span class="ancla" id={slugDe(caso)} data-ancla></span>
+  <div class="fijo" data-fijo>
+    <Ficha idioma={idioma} caso={caso} />
+    <div class="accion">
+      <p class="frase titular" aria-label={t.frase}>
+        {t.frase.split(' ').map((palabra) => <><span aria-hidden="true" data-palabra>{palabra}</span>{' '}</>)}
+      </p>
+      <Trazas idioma={idioma} />
+      <div class="estado" aria-hidden="true">
+        <p class="cuenta titular"><span data-contador>{llegadas.length}</span> {t.de} {llegadas.length} {t.estaciones}</p>
+        <p class="regla"><span class="no">{t.faltaSenal}</span><span class="si">{t.esSismo}</span></p>
+        <p>{t.ilustracion}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    position: relative;
+  }
+
+  .ancla {
+    position: absolute;
+    top: 0;
+  }
+
+  .fijo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    min-height: var(--alto);
+    background: var(--acento);
+  }
+
+  .accion {
+    min-width: 0;
+    display: grid;
+    grid-template-rows: auto minmax(136px, 1fr) auto;
+    gap: clamp(12px, 2.4svh, 24px);
+    padding: var(--margen);
+    border-left: 1px solid;
+  }
+
+  .frase {
+    font-size: clamp(1.6rem, min(3.7vw, 7.6svh), 4.4rem);
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  .frase span {
+    display: inline-block;
+  }
+
+  .estado {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: 6px 24px;
+  }
+
+  .cuenta {
+    font-size: clamp(1.2rem, 1.9vw, 1.9rem);
+    white-space: nowrap;
+  }
+
+  [data-contador] {
+    display: inline-block;
+    min-width: 0.75em;
+  }
+
+  .regla {
+    display: grid;
+    font-weight: 600;
+  }
+
+  .regla span {
+    grid-area: 1 / 1;
+    transition: opacity 0.2s ease;
+  }
+
+  .no,
+  [data-falta] .si {
+    opacity: 0;
+  }
+
+  [data-falta] .no {
+    opacity: 1;
+  }
+
+  /* La señal tarda algo más de dos pantallas en recorrer las estaciones. */
+  :global([data-movimiento]) section {
+    height: calc(var(--alto) * 4.1);
+    pointer-events: none;
+  }
+
+  :global([data-movimiento]) section:not([data-visible]) {
+    visibility: hidden;
+  }
+
+  :global([data-movimiento]) .fijo {
+    position: sticky;
+    top: var(--cabecera);
+    height: var(--alto);
+    overflow: clip;
+    pointer-events: auto;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  @media (max-width: 799px) {
+    .fijo {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 1fr auto;
+    }
+
+    :global([data-movimiento]) .fijo {
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    .accion {
+      order: -1;
+      gap: 10px;
+      border-left: 0;
+      padding-bottom: 0;
+    }
+
+    .frase {
+      font-size: clamp(1.2rem, min(7.4vw, 4.4svh), 3rem);
+    }
+
+    .estado {
+      grid-template-columns: 1fr auto;
+    }
+
+    .regla {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      font-size: 0.9375rem;
+    }
+  }
+</style>
