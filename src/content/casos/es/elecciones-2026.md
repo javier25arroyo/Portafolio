@@ -3,7 +3,7 @@ titulo: Elecciones 2026
 orden: 2
 anio: '2026'
 tipo: Guía electoral
-resumen: Resultados, candidatos y propuestas de las elecciones presidenciales de Costa Rica.
+resumen: Un proyecto propio con resultados, candidatos y propuestas de las elecciones presidenciales de Costa Rica.
 decision: "Un cuestionario compara tus respuestas con las propuestas de cada candidatura."
 tecnologias: [Next.js, React, TypeScript, Tailwind CSS, Framer Motion]
 sitio: https://elecciones2026.lat/
@@ -13,7 +13,7 @@ imagenAlt: Portada de Elecciones Costa Rica 2026, con accesos al cuestionario y 
 
 ## Problema
 
-Para decidir su voto, una persona necesita comparar candidatos y propuestas, saber cuándo y cómo votar y, después, conocer los resultados. Quise reunir todo eso en un solo sitio.
+Para decidir su voto, una persona necesita comparar candidatos y propuestas, saber cuándo y cómo votar y, después, conocer los resultados. El sitio fue idea mía: quise reunir todo eso en un solo lugar.
 
 ## Decisiones
 

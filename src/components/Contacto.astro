@@ -11,6 +11,7 @@ const t = textos[idioma];
       {[...t.hablemos].map((letra) => <span aria-hidden="true" data-letra>{letra === ' ' ? '\u00a0' : letra}</span>)}
     </h2>
   </div>
+  <p class="busco">{t.busco}</p>
   <div class="vias">
     <p><b>{t.correo}</b><a href={contacto.correo}>{t.escribir}</a></p>
     <p><b>WhatsApp</b><a href={contacto.whatsapp}>{t.conversar}</a></p>
@@ -22,6 +23,12 @@ const t = textos[idioma];
 </footer>
 
 <style>
+  .busco {
+    font-size: clamp(1.1rem, 1.9vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
   footer {
     position: relative;
     padding: var(--margen);

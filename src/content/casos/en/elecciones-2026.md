@@ -3,7 +3,7 @@ titulo: Elecciones 2026
 orden: 2
 anio: '2026'
 tipo: Election guide
-resumen: Results, candidates and proposals for Costa Rica's presidential election.
+resumen: A project of my own with results, candidates and proposals for Costa Rica's presidential election.
 decision: "A quiz compares your answers with each candidate's proposals."
 tecnologias: [Next.js, React, TypeScript, Tailwind CSS, Framer Motion]
 sitio: https://elecciones2026.lat/
@@ -13,7 +13,7 @@ imagenAlt: Home page of Elecciones Costa Rica 2026, with links to the quiz and t
 
 ## Problem
 
-To decide their vote, people need to compare candidates and proposals, know when and how to vote and, afterwards, see the results. I wanted all of that on a single site.
+To decide their vote, people need to compare candidates and proposals, know when and how to vote and, afterwards, see the results. The site was my own idea: I wanted all of that in a single place.
 
 ## Decisions
 
