@@ -14,6 +14,8 @@ El ICE mide sismos con instrumentos repartidos por todo el país. Cada uno entre
 
 ## Decisiones
 
+**Una aplicación nueva.** La anterior era antigua y repetía datos en unas cinco vistas, repartidas en distintas secciones. Recomendé a los ingenieros hacer una nueva y reuní esos datos en un mismo lugar. Entró en operación en cinco meses.
+
 **Una sola plataforma para todas las lecturas.** Consolidé las mediciones en un mismo software, en lugar de mantener una herramienta por instrumento.
 
 **Más de una fuente de sismos.** La plataforma consulta la RSN y el USGS por separado. Cada fuente tiene sus propios reintentos y límites, así que ninguna depende de la otra.

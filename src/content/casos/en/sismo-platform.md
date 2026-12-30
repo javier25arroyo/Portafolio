@@ -14,6 +14,8 @@ ICE measures earthquakes with instruments spread across the country. Each one de
 
 ## Decisions
 
+**A new application.** The previous one was old and repeated data across about five views, spread over different sections. I advised the engineers to build a new one and brought that data together in one place. It went into operation in five months.
+
 **One platform for every reading.** I consolidated the measurements into a single piece of software instead of keeping one tool per instrument.
 
 **More than one earthquake source.** The platform queries RSN and USGS separately. Each source has its own retries and limits, so neither depends on the other.
