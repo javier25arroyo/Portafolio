@@ -17,6 +17,9 @@ const prohibido = /se cay|caíd|OVSICORI|sismógraf|Mentana|Moka/i;
 
 for (const [ruta, html] of paginas) {
   assert.equal(html.match(/<h1[\s>]/g)?.length, 1, `${ruta}: debe tener un solo h1`);
+  assert.match(html, /<title>[^<]*Javier Pérez Arroyo/, `${ruta}: nombre completo en el título`);
+  const datos = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+  assert.ok(datos.some((d) => d['@type'] === 'Person' && d.name === 'Javier Pérez Arroyo'), `${ruta}: datos de la persona`);
   assert.doesNotMatch(html, prohibido, `${ruta}: texto que no debe publicarse`);
 
   for (const [, valor] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
@@ -40,7 +43,8 @@ const sitios = ['https://elecciones2026.lat/', 'https://www.luisdiegoguillen.com
 for (const ruta of ['/', '/en/']) {
   const html = paginas.get(ruta);
   assert.ok(html, `Falta ${ruta}`);
-  assert.match(html, /<h1[^>]*aria-label="Javier Pérez"/, `${ruta}: nombre accesible`);
+  assert.match(html, /<h1[^>]*>\s*<span class="oculto"[^>]*>Javier Pérez Arroyo</, `${ruta}: nombre accesible`);
+  assert.ok(html.includes('"ProfilePage"'), `${ruta}: página de perfil`);
   for (const id of ['proyectos', 'contacto', ...slugs]) assert.match(html, new RegExp(`\\sid="${id}"`), `${ruta}: falta #${id}`);
   const encontrados = [...html.matchAll(/<h2 class="titular"[^>]*>([^<]+)<\/h2>/g)].map(([, t]) => t.trim());
   assert.deepEqual(encontrados.slice(0, 4), titulos, `${ruta}: títulos en orden`);

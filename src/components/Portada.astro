@@ -1,6 +1,6 @@
 ---
 import { slugDe, type Caso } from '../casos';
-import { contacto, textos, type Idioma } from '../i18n';
+import { contacto, nombre, textos, type Idioma } from '../i18n';
 
 const { idioma, casos } = Astro.props as { idioma: Idioma; casos: Caso[] };
 const t = textos[idioma];
@@ -9,7 +9,8 @@ const t = textos[idioma];
 <section data-escena="portada">
   <div class="fijo" data-fijo>
     <div class="quien">
-      <h1 class="titular" aria-label="Javier Pérez">
+      <h1 class="titular">
+        <span class="oculto">{nombre}</span>
         <span aria-hidden="true">Javier</span>
         <span aria-hidden="true">P<span class="e">e<i class="tilde" data-tilde></i></span>rez</span>
       </h1>

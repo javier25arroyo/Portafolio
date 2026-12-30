@@ -4,7 +4,7 @@ import dela from '@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-no
 import hanken from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 import Cabecera from '../components/Cabecera.astro';
 import Contacto from '../components/Contacto.astro';
-import { contacto, rutaInicio, textos, type Idioma } from '../i18n';
+import { contacto, nombre, rutaInicio, textos, type Idioma } from '../i18n';
 
 interface Props {
   idioma: Idioma;
@@ -20,12 +20,26 @@ const absoluta = (ruta: string) => new URL(ruta, Astro.site).href;
 const propia = absoluta(Astro.url.pathname);
 const alterna = absoluta(rutaAlterna);
 const persona = {
-  '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Javier Pérez Arroyo',
+  '@id': absoluta('/#persona'),
+  name: nombre,
+  alternateName: ['Javier Pérez', 'Javier Arroyo', 'javier25arroyo'],
   jobTitle: idioma === 'es' ? 'Ingeniero de software' : 'Software engineer',
-  url: absoluta(rutaInicio(idioma)),
+  url: absoluta('/'),
+  address: { '@type': 'PostalAddress', addressLocality: 'San José', addressCountry: 'CR' },
   sameAs: [contacto.linkedin, contacto.github],
+};
+// La portada es la página de perfil: así los buscadores la asocian con el nombre.
+const esInicio = Astro.url.pathname === rutaInicio(idioma);
+const datos = {
+  '@context': 'https://schema.org',
+  '@graph': esInicio
+    ? [
+        { '@type': 'WebSite', url: absoluta('/'), name: nombre, inLanguage: ['es', 'en'] },
+        { '@type': 'ProfilePage', url: propia, name: titulo, inLanguage: idioma, mainEntity: { '@id': persona['@id'] } },
+        persona,
+      ]
+    : [persona],
 };
 ---
 
@@ -51,7 +65,7 @@ const persona = {
     <meta property="og:locale" content={idioma === 'es' ? 'es_CR' : 'en_US'} />
     <meta property="og:image" content={absoluta('/og.png')} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(persona)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(datos)} />
   </head>
   <body>
     <a class="saltar" href="#contenido">{textos[idioma].saltar}</a>

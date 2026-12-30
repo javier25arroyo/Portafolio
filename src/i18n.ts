@@ -1,5 +1,7 @@
 export type Idioma = 'es' | 'en';
 
+export const nombre = 'Javier Pérez Arroyo';
+
 export const rutaInicio = (idioma: Idioma) => (idioma === 'es' ? '/' : '/en/');
 
 export const rutaCaso = (idioma: Idioma, slug: string) =>
@@ -13,7 +15,7 @@ export const contacto = {
 };
 
 const es = {
-  titulo: 'Javier Pérez, ingeniero de software',
+  titulo: `${nombre} | Ingeniero de software`,
   descripcion:
     'Javier Pérez Arroyo, ingeniero de software en Costa Rica. Diseño y construyo productos de alta calidad, con marca propia.',
   saltar: 'Saltar al contenido',
@@ -31,7 +33,7 @@ const es = {
   siguiente: 'Siguiente proyecto',
   disponible: 'Disponible para empleo y proyectos',
   hablemos: 'Hablemos',
-  busco: 'Busco empleo y también clientes con proyectos nuevos.',
+  busco: 'Soy Javier Pérez Arroyo. Busco empleo y también clientes con proyectos nuevos.',
   correo: 'Correo',
   escribir: 'Escribir un correo',
   conversar: 'Abrir una conversación',
@@ -51,7 +53,7 @@ const es = {
 };
 
 const en: typeof es = {
-  titulo: 'Javier Pérez, software engineer',
+  titulo: `${nombre} | Software engineer`,
   descripcion:
     'Javier Pérez Arroyo, software engineer in Costa Rica. I design and build high-quality products with a brand of their own.',
   saltar: 'Skip to content',
@@ -69,7 +71,7 @@ const en: typeof es = {
   siguiente: 'Next project',
   disponible: 'Open to jobs and client projects',
   hablemos: "Let's talk",
-  busco: 'I am looking for a job and also for clients with new projects.',
+  busco: 'I am Javier Pérez Arroyo. I am looking for a job and also for clients with new projects.',
   correo: 'Email',
   escribir: 'Write an email',
   conversar: 'Start a conversation',

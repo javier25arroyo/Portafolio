@@ -5,7 +5,7 @@ import { casosDe, slugDe, type Caso } from '../casos';
 import Enlaces from '../components/Enlaces.astro';
 import Tecnologias from '../components/Tecnologias.astro';
 import Trazas from '../components/Trazas.astro';
-import { rutaCaso, textos, type Idioma } from '../i18n';
+import { nombre, rutaCaso, textos, type Idioma } from '../i18n';
 import Base from '../layouts/Base.astro';
 
 const { idioma, caso } = Astro.props as { idioma: Idioma; caso: Caso };
@@ -20,7 +20,7 @@ const siguiente = casos[(actual + 1) % casos.length];
 
 <Base
   idioma={idioma}
-  titulo={`${titulo} | Javier Pérez`}
+  titulo={`${titulo} | ${nombre}`}
   descripcion={resumen}
   rutaAlterna={rutaCaso(idioma === 'es' ? 'en' : 'es', slugDe(caso))}
 >
