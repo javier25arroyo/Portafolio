@@ -1,0 +1,68 @@
+---
+import { rutaInicio, textos, type Idioma } from '../i18n';
+
+interface Props {
+  idioma: Idioma;
+  rutaAlterna: string;
+}
+
+const { idioma, rutaAlterna } = Astro.props;
+const t = textos[idioma];
+const otro: Idioma = idioma === 'es' ? 'en' : 'es';
+---
+
+<header data-cabecera>
+  <a class="nombre" href={rutaInicio(idioma)}>Javier Pérez Arroyo</a>
+  <span class="lugar">San José, Costa Rica</span>
+  <nav aria-label={t.navegacion}>
+    <a class="opcional" href={`${rutaInicio(idioma)}#proyectos`}>{t.proyectos}</a>
+    <a href="#contacto">{t.contacto}</a>
+  </nav>
+  <a class="idioma" href={rutaAlterna} lang={otro} hreflang={otro}>{t.otroIdioma}</a>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 9;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    align-items: center;
+    gap: var(--margen);
+    height: var(--cabecera);
+    padding: 0 var(--margen);
+    border-bottom: 1px solid;
+    background: var(--blanco);
+    font-weight: 600;
+  }
+
+  header[data-acento] {
+    background: var(--acento);
+  }
+
+  nav {
+    display: flex;
+    gap: 16px;
+  }
+
+  a {
+    padding: 10px 0;
+  }
+
+  .nombre {
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 799px) {
+    header {
+      grid-template-columns: 1fr auto auto;
+    }
+
+    .lugar,
+    .opcional {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import dela from '@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2?url';
+import hanken from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import Cabecera from '../components/Cabecera.astro';
+import Contacto from '../components/Contacto.astro';
+import { contacto, rutaInicio, textos, type Idioma } from '../i18n';
+
+interface Props {
+  idioma: Idioma;
+  titulo: string;
+  descripcion: string;
+  /** Ruta de esta misma página en el otro idioma. */
+  rutaAlterna: string;
+}
+
+const { idioma, titulo, descripcion, rutaAlterna } = Astro.props;
+const otro: Idioma = idioma === 'es' ? 'en' : 'es';
+const absoluta = (ruta: string) => new URL(ruta, Astro.site).href;
+const propia = absoluta(Astro.url.pathname);
+const alterna = absoluta(rutaAlterna);
+const persona = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Javier Pérez Arroyo',
+  jobTitle: idioma === 'es' ? 'Ingeniero de software' : 'Software engineer',
+  url: absoluta(rutaInicio(idioma)),
+  sameAs: [contacto.linkedin, contacto.github],
+};
+---
+
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={propia} />
+    <link rel="alternate" hreflang={idioma} href={propia} />
+    <link rel="alternate" hreflang={otro} href={alterna} />
+    <link rel="alternate" hreflang="x-default" href={idioma === 'es' ? propia : alterna} />
+    <link rel="preload" href={dela} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={hanken} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={propia} />
+    <meta property="og:locale" content={idioma === 'es' ? 'es_CR' : 'en_US'} />
+    <meta property="og:image" content={absoluta('/og.png')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(persona)} />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">{textos[idioma].saltar}</a>
+    <Cabecera idioma={idioma} rutaAlterna={rutaAlterna} />
+    <main id="contenido" tabindex="-1"><slot /></main>
+    <Contacto idioma={idioma} />
+  </body>
+</html>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+</style>

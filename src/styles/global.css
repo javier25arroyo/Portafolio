@@ -1,0 +1,95 @@
+@font-face {
+  font-family: 'Dela Gothic One';
+  src: url('@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hanken Grotesk';
+  src: url('@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --blanco: #ffffff;
+  --tinta: #1c0a05;
+  --acento: #ff5a36;
+  --salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --margen: clamp(16px, 1.8vw, 26px);
+  --cabecera: 53px;
+  --alto: calc(100svh - var(--cabecera));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-padding-top: var(--cabecera);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font: 500 1rem/1.42 'Hanken Grotesk', system-ui, sans-serif;
+  color: var(--tinta);
+  background: var(--blanco);
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+  transition: opacity 0.15s ease;
+}
+
+a:active {
+  opacity: 0.55;
+  transition-duration: 0s;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.titular {
+  font-family: 'Dela Gothic One', 'Arial Black', sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.saltar {
+  position: fixed;
+  z-index: 20;
+  top: 8px;
+  left: var(--margen);
+  padding: 10px 16px;
+  background: var(--tinta);
+  color: var(--blanco);
+}
+
+.saltar:not(:focus) {
+  transform: translateY(-200%);
+}
