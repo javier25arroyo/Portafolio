@@ -7,7 +7,7 @@ resumen: A page for booking a first appointment with a dentist in Cartago, Costa
 decision: "WhatsApp and the form carry equal weight: each person chooses how to book."
 tecnologias: [Astro, React, Tailwind CSS, Cloudflare Workers]
 sitio: https://draemmacr.com/
-imagen: ../../../assets/projects/dra-emma.png
+imagen: ../../../assets/projects/dra-emma-en.png
 imagenAlt: Home page of draemmacr.com, with Dr. Emmanuela Mata and a button to book an assessment
 ---
 
