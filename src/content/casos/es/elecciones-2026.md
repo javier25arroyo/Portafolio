@@ -2,7 +2,7 @@
 titulo: Elecciones 2026
 orden: 2
 anio: '2026'
-tipo: Plataforma web informativa
+tipo: Guía electoral
 resumen: Resultados, candidatos y propuestas de las elecciones presidenciales de Costa Rica.
 decision: "Un cuestionario compara tus respuestas con las propuestas de cada candidatura."
 tecnologias: [Next.js, React, TypeScript, Tailwind CSS, Framer Motion]

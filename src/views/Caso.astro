@@ -48,7 +48,7 @@ const siguiente = casos[(actual + 1) % casos.length];
           ) : (
             <figure>
               <Trazas idioma={idioma} />
-              <figcaption>{t.ilustracion}</figcaption>
+              <figcaption aria-hidden="true">{t.registroAlt}</figcaption>
             </figure>
           )
         }

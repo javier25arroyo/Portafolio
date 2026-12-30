@@ -2,7 +2,7 @@
 titulo: Dra. Emma
 orden: 4
 anio: '2026'
-tipo: Dental clinic website
+tipo: Dental clinic
 resumen: A page for booking a first appointment with a dentist in Cartago, Costa Rica.
 decision: "WhatsApp and the form carry equal weight: each person chooses how to book."
 tecnologias: [Astro, React, Tailwind CSS, Cloudflare Workers]

@@ -17,7 +17,7 @@ Luis Diego publica artículos, libros, podcasts y reseñas. Necesitaba un sitio 
 
 ## Decisiones
 
-**De punta a punta.** Luis Diego tenía un blog hecho solo en WordPress, lento y que no se adaptaba al teléfono. Diseñé el sitio nuevo completo y me encargué también del alojamiento, el dominio y el correo. Pasar de una página a otra tomaba unos tres segundos; ahora, menos de uno.
+**De punta a punta.** Luis Diego tenía un blog hecho solo en WordPress, lento y que no se adaptaba al teléfono. Diseñé el sitio nuevo completo y me encargué también del alojamiento, el dominio y el correo.
 
 **WordPress para escribir, Astro para leer.** El autor trabaja en un editor conocido y quien visita el sitio recibe páginas de Astro. Así no tiene que aprender una herramienta nueva.
 
@@ -27,4 +27,4 @@ Luis Diego publica artículos, libros, podcasts y reseñas. Necesitaba un sitio 
 
 ## Resultado
 
-El sitio está en línea y el autor publica y ordena su contenido por su cuenta.
+Pasar de una página a otra tomaba unos tres segundos; ahora, menos de uno. El autor publica y ordena su contenido por su cuenta.

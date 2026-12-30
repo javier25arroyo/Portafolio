@@ -2,7 +2,7 @@
 titulo: Dra. Emma
 orden: 4
 anio: '2026'
-tipo: Página de una clínica dental
+tipo: Clínica dental
 resumen: Una página para pedir la primera cita con una dentista de Cartago.
 decision: "WhatsApp y formulario tienen el mismo peso: cada persona elige cómo pedir su cita."
 tecnologias: [Astro, React, Tailwind CSS, Cloudflare Workers]

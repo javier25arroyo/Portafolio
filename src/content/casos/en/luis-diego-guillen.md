@@ -17,7 +17,7 @@ Luis Diego publishes articles, books, podcasts and reviews. He needed a website 
 
 ## Decisions
 
-**End to end.** Luis Diego had a blog built only on WordPress, slow and not adapted to phones. I designed the whole new site and also took care of the hosting, the domain and the email. Moving from one page to another used to take about three seconds; now it takes less than one.
+**End to end.** Luis Diego had a blog built only on WordPress, slow and not adapted to phones. I designed the whole new site and also took care of the hosting, the domain and the email.
 
 **WordPress to write, Astro to read.** The author works in a familiar editor and visitors get pages built with Astro, so there is no new tool to learn.
 
@@ -27,4 +27,4 @@ Luis Diego publishes articles, books, podcasts and reviews. He needed a website 
 
 ## Outcome
 
-The site is online, and the author publishes and orders his content on his own.
+Moving from one page to another used to take about three seconds; now it takes less than one. The author publishes and orders his content on his own.

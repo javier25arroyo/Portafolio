@@ -12,7 +12,7 @@ const otro: Idioma = idioma === 'es' ? 'en' : 'es';
 ---
 
 <header data-cabecera>
-  <a class="nombre" href={rutaInicio(idioma)}>Javier Pérez Arroyo</a>
+  <a class="nombre" href={rutaInicio(idioma)}>Javier Pérez<span class="segundo"> Arroyo</span></a>
   <span class="lugar">San José, Costa Rica</span>
   <nav aria-label={t.navegacion}>
     <a class="opcional" href={`${rutaInicio(idioma)}#proyectos`}>{t.proyectos}</a>
@@ -58,9 +58,20 @@ const otro: Idioma = idioma === 'es' ? 'en' : 'es';
   @media (max-width: 799px) {
     header {
       grid-template-columns: 1fr auto auto;
+      gap: 12px;
+    }
+
+    nav {
+      gap: 12px;
     }
 
     .lugar,
+    .segundo {
+      display: none;
+    }
+  }
+
+  @media (max-width: 349px) {
     .opcional {
       display: none;
     }

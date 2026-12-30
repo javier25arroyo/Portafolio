@@ -115,15 +115,23 @@ const { imagen, sitio } = caso.data;
   @media (max-width: 799px) {
     .fijo {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: minmax(38svh, 1fr) auto;
+      /* La captura mide 8:7: a esta altura se ve completa a lo ancho. */
+      grid-template-rows: minmax(38svh, 87.5vw) 1fr;
     }
 
     :global([data-movimiento]) .fijo {
-      grid-template-rows: minmax(30svh, 1fr) auto;
+      grid-template-rows: minmax(30svh, 87.5vw) 1fr;
     }
 
     .medio {
       order: -1;
+    }
+  }
+
+  /* En teléfonos altos hay sitio para la decisión. */
+  @media (max-width: 799px) and (min-height: 741px) {
+    .fijo :global(.decision) {
+      display: block;
     }
   }
 </style>

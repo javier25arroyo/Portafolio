@@ -25,7 +25,7 @@ const t = textos[idioma];
                 <a href={`#${slugDe(caso)}`}>
                   <span>{caso.data.titulo}</span>
                 </a>
-                <span>{caso.data.anio}</span>
+                <span class="tipo">{caso.data.tipo}</span>
               </li>
             ))
           }
@@ -123,6 +123,7 @@ const t = textos[idioma];
   li {
     flex: 1;
     display: flex;
+    gap: 12px;
     justify-content: space-between;
     align-items: center;
     border-top: 1px solid;
@@ -138,6 +139,10 @@ const t = textos[idioma];
     font-size: clamp(1.1rem, 1.6vw, 1.5rem);
     letter-spacing: -0.01em;
     text-decoration: none;
+  }
+
+  .tipo {
+    text-align: right;
   }
 
   li a::before {
