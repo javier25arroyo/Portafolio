@@ -17,6 +17,8 @@ Dr. Emmanuela Mata's clinic needed a page with a single purpose: getting people 
 
 ## Decisions
 
+**Answering the fear.** I noticed that fear of pain was holding patients back, so the site highlights the dentist's experience and shows before-and-after results.
+
 **Two paths with equal weight.** People can book through WhatsApp or through a form. Neither is presented as the secondary option.
 
 **No talk of prices.** The page invites people to an assessment, because treatment is defined during the visit.

@@ -17,6 +17,8 @@ La clínica de la doctora Emmanuela Mata necesitaba una página con un único pr
 
 ## Decisiones
 
+**Responder al miedo.** Detecté que el miedo al dolor frenaba a los pacientes, así que el sitio destaca la experiencia de la doctora y muestra resultados de antes y después.
+
 **Dos caminos con el mismo peso.** Se puede agendar por WhatsApp o por formulario. Ninguno se presenta como la opción secundaria.
 
 **Sin hablar de precios.** La página invita a una valoración, porque el tratamiento se define en la consulta.
