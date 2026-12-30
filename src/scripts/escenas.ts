@@ -162,15 +162,21 @@ export function iniciarEscenas() {
 
   /** Activa las escenas solo si el visitante acepta movimiento y todo cabe en la ventana. */
   function ajustar() {
+    // La tilde crecida y las piezas desplazadas falsean la medida: primero se quitan.
+    // No sirve scrollHeight: Chrome conserva el valor de la tilde crecida.
+    restaurar();
     html.toggleAttribute('data-movimiento', !calma.matches);
     activo =
       !calma.matches &&
       [portada, registro, ...casos].every((escena) => {
         const caja = fijo(escena);
-        return caja.scrollHeight <= caja.clientHeight + 2;
+        const fondo = caja.getBoundingClientRect().bottom + 2;
+        return todos('*', caja).every((el) =>
+          [...el.getClientRects()].every((r) => r.bottom <= fondo),
+        );
       });
     html.toggleAttribute('data-movimiento', activo);
-    if (!activo) return restaurar();
+    if (!activo) return;
     medir();
     y = scrollY;
     cancelAnimationFrame(cuadro);
