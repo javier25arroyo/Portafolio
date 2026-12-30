@@ -1,33 +1,24 @@
-# build output
+# Compilación y dependencias
 dist/
-
-# generated types
 .astro/
-
-# dependencies
 node_modules/
 
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# environment variables
+# Registros y variables de entorno
+*.log*
 .env
 .env.production
 
-# macOS-specific files
+# Sistema y editores
 .DS_Store
-
-# jetbrains setting folder
 .idea/
-src/components/GetInTouch.astro
-.claude/settings.local.json
-.claude/settings.local.json
-.claude/settings.local.json
+
+# Herramientas y documentos locales
 /.agents
 /.claude
 /.superpowers
-*.md
-skills-lock.json
+/.impeccable
+/docs
+/DESIGN.md
+/PRODUCT.md
+/skills-lock.json
+/public/fonts

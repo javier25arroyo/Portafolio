@@ -1,0 +1,109 @@
+---
+// Columna fija de cada proyecto: nombre, resumen, tecnologías y enlaces.
+import { type Caso } from '../casos';
+import { textos, type Idioma } from '../i18n';
+import Enlaces from './Enlaces.astro';
+import Tecnologias from './Tecnologias.astro';
+
+const { idioma, caso } = Astro.props as { idioma: Idioma; caso: Caso };
+const { titulo, resumen, decision, tecnologias, tipo } = caso.data;
+---
+
+<div class="ficha">
+  <div class="arriba">
+    <h2 class="titular">{titulo}</h2>
+    <p class="resumen">{resumen}</p>
+  </div>
+  <div class="decision">
+    <h3>{textos[idioma].decision}</h3>
+    <p>{decision}</p>
+  </div>
+  <div class="abajo">
+    <p class="tipo">{tipo}</p>
+    <Tecnologias idioma={idioma} lista={tecnologias} />
+    <Enlaces idioma={idioma} caso={caso} conCaso />
+  </div>
+</div>
+
+<style>
+  .ficha {
+    container-type: inline-size;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    padding: var(--margen);
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, min(14.2cqi, 9svh), 4.6rem);
+    line-height: 1.04;
+    overflow-wrap: break-word;
+  }
+
+  .resumen {
+    margin-top: 0.8em;
+    font-size: clamp(1.1rem, 1.55vw, 1.6rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+    text-wrap: pretty;
+  }
+
+  .decision {
+    padding-top: 10px;
+    border-top: 1px solid;
+  }
+
+  h3 {
+    margin-bottom: 4px;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .abajo {
+    display: grid;
+    gap: 16px;
+  }
+
+  @media (max-width: 799px) {
+    .ficha {
+      gap: 10px;
+      padding-block: 14px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 9.6cqi, 3.4rem);
+    }
+
+    .resumen {
+      margin-top: 0.35em;
+      font-size: 1.0625rem;
+    }
+
+    .tipo,
+    .decision {
+      display: none;
+    }
+
+    .abajo {
+      gap: 10px;
+    }
+  }
+
+  /* Portátiles bajos y teléfonos con las barras del navegador a la vista. */
+  @media (max-height: 720px) {
+    .ficha {
+      gap: 10px;
+    }
+
+    .tipo {
+      display: none;
+    }
+
+    .abajo {
+      gap: 10px;
+    }
+  }
+</style>

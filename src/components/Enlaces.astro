@@ -1,0 +1,76 @@
+---
+import { dominio, slugDe, type Caso } from '../casos';
+import { rutaCaso, textos, type Idioma } from '../i18n';
+
+interface Props {
+  idioma: Idioma;
+  caso: Caso;
+  /** Muestra también el enlace a la página del caso. */
+  conCaso?: boolean;
+}
+
+const { idioma, caso, conCaso = false } = Astro.props;
+const t = textos[idioma];
+const { sitio, titulo } = caso.data;
+---
+
+<p class="enlaces">
+  {
+    sitio && (
+      <a class="boton" href={sitio} target="_blank" rel="noopener">
+        {t.visitar} {dominio(sitio)}
+        <span class="oculto">{t.otraPestana}</span>
+      </a>
+    )
+  }
+  {
+    conCaso && (
+      <a class:list={{ boton: !sitio }} href={rutaCaso(idioma, slugDe(caso))}>
+        {t.comoLoHice}
+        <span class="oculto">: {titulo}</span>
+      </a>
+    )
+  }
+</p>
+
+<style>
+  .enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    font-weight: 600;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    min-height: 44px;
+  }
+
+  .boton {
+    padding: 0 18px;
+    background: var(--tinta);
+    color: var(--blanco);
+    text-decoration: none;
+    transition:
+      transform 0.16s var(--salida),
+      box-shadow 0.16s ease;
+  }
+
+  .boton:focus-visible {
+    outline-color: var(--tinta);
+  }
+
+  .boton:active {
+    opacity: 1;
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .boton:hover {
+      text-decoration: underline;
+    }
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+import { contacto, textos, type Idioma } from '../i18n';
+
+const { idioma } = Astro.props as { idioma: Idioma };
+const t = textos[idioma];
+---
+
+<footer id="contacto" data-pie>
+  <div class="marco">
+    <h2 class="titular" aria-label={t.hablemos} style={`--ancho:${idioma === 'es' ? 5.8 : 5.31}`}>
+      {[...t.hablemos].map((letra) => <span aria-hidden="true" data-letra>{letra === ' ' ? '\u00a0' : letra}</span>)}
+    </h2>
+  </div>
+  <p class="busco">{t.busco}</p>
+  <div class="vias">
+    <p><b>{t.correo}</b><a href={contacto.correo}>{t.escribir}</a></p>
+    <p><b>WhatsApp</b><a href={contacto.whatsapp}>{t.conversar}</a></p>
+    <p>
+      <b>{t.perfiles}</b><a href={contacto.linkedin}>LinkedIn</a><a href={contacto.github}>GitHub</a>
+    </p>
+    <p><b>{t.cv}</b><a href={t.archivoCv}>{t.descargarCv}</a></p>
+  </div>
+</footer>
+
+<style>
+  .busco {
+    font-size: clamp(1.1rem, 1.9vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  footer {
+    position: relative;
+    padding: var(--margen);
+    background: var(--acento);
+  }
+
+  .marco {
+    container-type: inline-size;
+    overflow: clip;
+  }
+
+  /* --ancho es el ancho del texto en em: así llena la línea sin medirlo con un script. */
+  h2 {
+    font-size: calc(100cqi / var(--ancho));
+    line-height: 1.12;
+    white-space: nowrap;
+  }
+
+  h2 span {
+    display: inline-block;
+  }
+
+  .vias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--margen);
+    margin-top: var(--margen);
+  }
+
+  .vias p {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-top: 1px solid;
+    padding-top: 10px;
+  }
+
+  .vias a {
+    padding: 6px 0;
+  }
+</style>
