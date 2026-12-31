@@ -5,7 +5,7 @@ Hecho con Astro, CSS propio y TypeScript. Se publica en GitHub Pages.
 
 ## Comandos
 
-Requiere Node 22.18 o superior y pnpm 11.
+Requiere Node 22.23.4 o superior y pnpm 11.
 
 | Comando | Qué hace |
 | --- | --- |
