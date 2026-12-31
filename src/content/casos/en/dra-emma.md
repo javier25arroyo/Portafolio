@@ -17,7 +17,7 @@ Dr. Emmanuela Mata's clinic needed a page with a single purpose: getting people 
 
 ## Decisions
 
-**Answering the fear.** The page speaks to people who are afraid of the dentist: it highlights the dentist's experience and shows before-and-after results.
+**Addressing the fear.** The page speaks to people who are afraid of the dentist: it highlights the dentist's experience and shows before-and-after results.
 
 **Two paths with equal weight.** People can book through WhatsApp or through a form. Neither is presented as the secondary option.
 

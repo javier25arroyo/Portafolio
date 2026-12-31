@@ -12,9 +12,22 @@ interface Props {
   descripcion: string;
   /** Ruta de esta misma página en el otro idioma. */
   rutaAlterna: string;
+  /** Imagen para compartir, de 1200 × 630. Sin ella se usa la tarjeta del idioma. */
+  tarjeta?: { ruta: string; alt: string };
+  /** Datos para buscadores propios de esta página. */
+  datosPagina?: Record<string, unknown>[];
+  indexar?: boolean;
 }
 
-const { idioma, titulo, descripcion, rutaAlterna } = Astro.props;
+const {
+  idioma,
+  titulo,
+  descripcion,
+  rutaAlterna,
+  tarjeta = { ruta: idioma === 'es' ? '/og.png' : '/og-en.png', alt: textos[idioma].tarjetaAlt },
+  datosPagina = [],
+  indexar = true,
+} = Astro.props;
 const otro: Idioma = idioma === 'es' ? 'en' : 'es';
 const absoluta = (ruta: string) => new URL(ruta, Astro.site).href;
 const propia = absoluta(Astro.url.pathname);
@@ -39,7 +52,7 @@ const datos = {
         { '@type': 'ProfilePage', url: propia, name: titulo, inLanguage: idioma, mainEntity: { '@id': persona['@id'] } },
         persona,
       ]
-    : [persona],
+    : [persona, ...datosPagina],
 };
 ---
 
@@ -52,18 +65,32 @@ const datos = {
     <meta name="description" content={descripcion} />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href={propia} />
-    <link rel="alternate" hreflang={idioma} href={propia} />
-    <link rel="alternate" hreflang={otro} href={alterna} />
-    <link rel="alternate" hreflang="x-default" href={idioma === 'es' ? propia : alterna} />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {
+      indexar ? (
+        <>
+          <link rel="canonical" href={propia} />
+          <link rel="alternate" hreflang={idioma} href={propia} />
+          <link rel="alternate" hreflang={otro} href={alterna} />
+          <link rel="alternate" hreflang="x-default" href={idioma === 'es' ? propia : alterna} />
+          <meta property="og:url" content={propia} />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
     <link rel="preload" href={dela} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={hanken} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
-    <meta property="og:url" content={propia} />
+    <meta property="og:site_name" content={nombre} />
     <meta property="og:locale" content={idioma === 'es' ? 'es_CR' : 'en_US'} />
-    <meta property="og:image" content={absoluta('/og.png')} />
+    <meta property="og:locale:alternate" content={idioma === 'es' ? 'en_US' : 'es_CR'} />
+    <meta property="og:image" content={absoluta(tarjeta.ruta)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={tarjeta.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(datos)} />
   </head>

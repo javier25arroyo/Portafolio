@@ -18,6 +18,7 @@ const es = {
   titulo: `${nombre} | Ingeniero de software`,
   descripcion:
     'Javier Pérez Arroyo, ingeniero de software en Costa Rica. Diseño y construyo productos de alta calidad, con marca propia.',
+  tarjetaAlt: 'Javier Pérez, ingeniero de software. javier25cr.dev',
   saltar: 'Saltar al contenido',
   navegacion: 'Principal',
   proyectos: 'Proyectos',
@@ -39,7 +40,7 @@ const es = {
   conversar: 'Abrir una conversación',
   perfiles: 'Perfiles',
   cv: 'CV',
-  descargarCv: 'Descargar en español',
+  descargarCv: 'Descargar en español (PDF)',
   archivoCv: '/assets/cv/CV_Javier_Pérez_ES.pdf',
   frase: 'Herramienta de ingeniería para visualizar eventos sísmicos en todo el país',
   estacion: 'Estación',
@@ -56,6 +57,7 @@ const en: typeof es = {
   titulo: `${nombre} | Software engineer`,
   descripcion:
     'Javier Pérez Arroyo, software engineer in Costa Rica. I design and build high-quality products with a brand of their own.',
+  tarjetaAlt: 'Javier Pérez, software engineer. javier25cr.dev',
   saltar: 'Skip to content',
   navegacion: 'Main',
   proyectos: 'Projects',
@@ -67,7 +69,7 @@ const en: typeof es = {
   hechoCon: 'Built with',
   visitar: 'Visit',
   otraPestana: '(opens in a new tab)',
-  comoLoHice: 'View the case',
+  comoLoHice: 'View the case study',
   siguiente: 'Next project',
   disponible: 'Open to jobs and client projects',
   hablemos: "Let's talk",
@@ -77,7 +79,7 @@ const en: typeof es = {
   conversar: 'Start a conversation',
   perfiles: 'Profiles',
   cv: 'CV',
-  descargarCv: 'Download in English',
+  descargarCv: 'Download in English (PDF)',
   archivoCv: '/assets/cv/CV_Javier_Pérez_EN.pdf',
   frase: 'An engineering tool for visualizing seismic events across the country',
   estacion: 'Station',
@@ -87,7 +89,7 @@ const en: typeof es = {
   esSismo: 'More than half recorded it: it counts as an earthquake.',
   ilustracion: 'Illustration',
   registroAlt:
-    'Illustration: the signal of an earthquake reaches eight stations, one after another. The event counts once more than half have recorded it.',
+    'Illustration: an earthquake\'s signal reaches eight stations, one after another. The event counts once more than half have recorded it.',
 };
 
 export const textos: Record<Idioma, typeof es> = { es, en };

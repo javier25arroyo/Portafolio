@@ -3,7 +3,7 @@ titulo: Sismo Platform
 orden: 1
 anio: '2026'
 tipo: Tool for a power utility
-resumen: Brings together in one place the seismic readings of ICE, Costa Rica's power utility.
+resumen: Brings the seismic readings of ICE, Costa Rica's power utility, together in one place.
 decision: "An earthquake counts only when more than half of the stations record it."
 tecnologias: [Java, Spring Boot, Angular, TypeScript, SQL Server, Leaflet, Chart.js, Docker]
 ---
@@ -22,4 +22,4 @@ ICE measures earthquakes with instruments spread across the country. Each one de
 
 ## Outcome
 
-The application went into operation in five months. In one place, engineers can see earthquakes in real time and the accelerograms, which are the record of ground motion at each station.
+The application was in operation within five months. In one place, engineers can see earthquakes in real time and the accelerograms, which record ground motion at each station.

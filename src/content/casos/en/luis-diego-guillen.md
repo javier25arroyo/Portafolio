@@ -17,14 +17,14 @@ Luis Diego publishes articles, books, podcasts and reviews. He needed a website 
 
 ## Decisions
 
-**End to end.** Luis Diego had a blog built only on WordPress, slow and not adapted to phones. I designed the whole new site and also took care of the hosting, the domain and the email.
+**End to end.** Luis Diego had a blog built only on WordPress, which was slow and did not adapt to phones. I designed the whole new site and also took care of the hosting, the domain and the email.
 
 **WordPress to write, Astro to read.** The author works in a familiar editor and visitors get pages built with Astro, so there is no new tool to learn.
 
-**A manual written for him.** The project includes a guide to publishing and to ordering his publications and reviews.
+**A manual written for him.** The project includes a guide to publishing and organizing his publications and reviews.
 
 **Protected forms.** They use Cloudflare Turnstile to keep spam out.
 
 ## Outcome
 
-Moving from one page to another used to take about three seconds; now it takes less than one. The author publishes and orders his content on his own.
+Moving from one page to another used to take about three seconds; now it takes less than one. The author publishes and organizes his content on his own.

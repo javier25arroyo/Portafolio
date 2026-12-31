@@ -10,7 +10,7 @@ tecnologias: [Java, Spring Boot, Angular, TypeScript, SQL Server, Leaflet, Chart
 
 ## Problema
 
-El ICE mide sismos con instrumentos repartidos por todo el país. Cada uno entregaba sus lecturas en un formato distinto, y unas se guardaban en una base de datos diferente a la de otras.
+El ICE mide sismos con instrumentos repartidos por todo el país. Cada uno entregaba sus lecturas en un formato distinto, y algunas se guardaban en una base de datos distinta de la del resto.
 
 ## Decisiones
 

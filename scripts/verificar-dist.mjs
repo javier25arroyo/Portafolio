@@ -20,6 +20,13 @@ for (const [ruta, html] of paginas) {
   assert.match(html, /<title>[^<]*Javier Pérez Arroyo/, `${ruta}: nombre completo en el título`);
   const datos = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
   assert.ok(datos.some((d) => d['@type'] === 'Person' && d.name === 'Javier Pérez Arroyo'), `${ruta}: datos de la persona`);
+  assert.doesNotMatch(html, /<(?:p|div|span)(?![^>]*\srole=)[^>]*\saria-label=/, `${ruta}: aria-label en un elemento sin rol`);
+  const tarjeta = html.match(/<meta property="og:image" content="https:\/\/[^/]+([^"]+)"/)?.[1];
+  assert.ok(tarjeta && existsSync(join(dist, tarjeta)), `${ruta}: falta la imagen para compartir`);
+  const esError = ruta === '/404.html';
+  assert.equal(html.includes('content="noindex"'), esError, `${ruta}: indexación`);
+  assert.equal(html.includes('rel="canonical"'), !esError, `${ruta}: dirección canónica`);
+  if (/\/(proyectos|projects)\//.test(ruta)) assert.ok(datos.some((d) => d['@type'] === 'BreadcrumbList'), `${ruta}: ruta de navegación`);
   assert.doesNotMatch(html, prohibido, `${ruta}: texto que no debe publicarse`);
 
   for (const [, valor] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {

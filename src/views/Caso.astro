@@ -1,11 +1,11 @@
 ---
-import { Picture } from 'astro:assets';
+import { getImage, Picture } from 'astro:assets';
 import { render } from 'astro:content';
 import { casosDe, slugDe, type Caso } from '../casos';
 import Enlaces from '../components/Enlaces.astro';
 import Tecnologias from '../components/Tecnologias.astro';
 import Trazas from '../components/Trazas.astro';
-import { nombre, rutaCaso, textos, type Idioma } from '../i18n';
+import { nombre, rutaCaso, rutaInicio, textos, type Idioma } from '../i18n';
 import Base from '../layouts/Base.astro';
 
 const { idioma, caso } = Astro.props as { idioma: Idioma; caso: Caso };
@@ -16,6 +16,36 @@ const { Content } = await render(caso);
 const casos = await casosDe(idioma);
 const actual = casos.findIndex(({ id }) => id === caso.id);
 const siguiente = casos[(actual + 1) % casos.length];
+
+const absoluta = (ruta: string) => new URL(ruta, Astro.site).href;
+const propia = absoluta(rutaCaso(idioma, slugDe(caso)));
+// Algunas redes no muestran AVIF ni WebP al compartir: la tarjeta va en JPG.
+const tarjeta = imagen && {
+  ruta: (
+    await getImage({ src: imagen, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg' })
+  ).src,
+  alt: imagenAlt ?? titulo,
+};
+const datosPagina = [
+  {
+    '@type': 'CreativeWork',
+    name: titulo,
+    description: resumen,
+    url: sitio ?? propia,
+    mainEntityOfPage: propia,
+    ...(tarjeta && { image: absoluta(tarjeta.ruta) }),
+    inLanguage: idioma,
+    keywords: tecnologias.join(', '),
+    creator: { '@id': absoluta('/#persona') },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: nombre, item: absoluta(rutaInicio(idioma)) },
+      { '@type': 'ListItem', position: 2, name: titulo, item: propia },
+    ],
+  },
+];
 ---
 
 <Base
@@ -23,6 +53,8 @@ const siguiente = casos[(actual + 1) % casos.length];
   titulo={`${titulo} | ${nombre}`}
   descripcion={resumen}
   rutaAlterna={rutaCaso(idioma === 'es' ? 'en' : 'es', slugDe(caso))}
+  tarjeta={tarjeta}
+  datosPagina={datosPagina}
 >
   <article>
     <h1 class="titular">{titulo}</h1>
@@ -43,7 +75,7 @@ const siguiente = casos[(actual + 1) % casos.length];
               fallbackFormat="webp"
               widths={[480, 800, 1200, 1600]}
               sizes="(max-width: 799px) 100vw, 67vw"
-              loading="eager"
+              priority
             />
           ) : (
             <figure>

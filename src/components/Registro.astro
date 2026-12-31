@@ -15,7 +15,8 @@ const t = textos[idioma];
   <div class="fijo" data-fijo>
     <Ficha idioma={idioma} caso={caso} />
     <div class="accion">
-      <p class="frase titular" aria-label={t.frase}>
+      <p class="frase titular">
+        <span class="oculto">{t.frase}</span>
         {t.frase.split(' ').map((palabra) => <><span aria-hidden="true" data-palabra>{palabra}</span>{' '}</>)}
       </p>
       <Trazas idioma={idioma} />

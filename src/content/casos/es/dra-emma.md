@@ -4,7 +4,7 @@ orden: 4
 anio: '2026'
 tipo: Clínica dental
 resumen: Una página para pedir la primera cita con una dentista de Cartago.
-decision: "WhatsApp y formulario tienen el mismo peso: cada persona elige cómo pedir su cita."
+decision: "WhatsApp y el formulario tienen el mismo peso: cada persona elige cómo pedir su cita."
 tecnologias: [Astro, React, Tailwind CSS, Cloudflare Workers]
 sitio: https://draemmacr.com/
 imagen: ../../../assets/projects/dra-emma.png
@@ -13,7 +13,7 @@ imagenAlt: Portada de draemmacr.com, con la doctora Emmanuela Mata y el botón p
 
 ## Problema
 
-La clínica de la doctora Emmanuela Mata necesitaba una página con un único propósito: que una persona pida su primera cita.
+La clínica de la doctora Emmanuela Mata necesitaba una página con un único propósito: que las personas pidieran su primera cita.
 
 ## Decisiones
 
